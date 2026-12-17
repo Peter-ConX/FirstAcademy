@@ -206,7 +206,7 @@
           <button onclick="nav('programs')" class="bg-primary hover:bg-primary-container text-on-primary font-button-text text-button-text py-3 px-8 rounded-lg shadow-level-1 hover:shadow-level-2 btn-press transition-all duration-150 border-b-2 border-on-primary-fixed-variant flex items-center gap-2">
             SPONSOR A CHILD/SQUAD or a JJC TROOP <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
           </button>
-          <button onclick="nav('gallery')" class="bg-surface border-2 border-secondary hover:bg-secondary-container text-on-surface font-button-text text-button-text py-3 px-8 rounded-lg shadow-level-1 hover:shadow-level-2 transition-all duration-150 flex items-center gap-2 cursor-pointer">
+          <button onclick="openModal('videoModal')" class="bg-surface border-2 border-secondary hover:bg-secondary-container text-on-surface font-button-text text-button-text py-3 px-8 rounded-lg shadow-level-1 hover:shadow-level-2 transition-all duration-150 flex items-center gap-2 cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play fill-icon"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg> Watch Video
           </button>
         </div>
@@ -1551,6 +1551,23 @@
      MODALS
 ════════════════════════════════════════ -->
 
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal" onclick="closeOut(event,'videoModal')">
+  <div class="modal-box !max-w-3xl !p-4 sm:!p-6">
+    <button class="absolute top-3 right-3 text-on-surface-variant hover:text-on-surface w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors z-10 cursor-pointer" onclick="closeModal('videoModal')">✕</button>
+    <div class="mb-3 pr-8">
+      <div class="font-headline-md text-headline-md text-on-surface">FIRSTS ACADEMY — JJC Nigeria Activation</div>
+      <div class="font-body-md text-body-md text-on-surface-variant text-sm">PROJECT 1 PUPIL, 1 PROBLEM SOLVER (100,000 PUPILS INVENT)</div>
+    </div>
+    <div class="rounded-xl overflow-hidden bg-[#0d1b2e]">
+      <video id="modalVideoPlayer" controls playsinline preload="metadata" class="w-full max-h-[70vh] object-contain" poster="./gallery-abati-jjc-chapter.jpg">
+        <source src="./jjc-activation-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</div>
+
 <!-- ENROLL MODAL -->
 <div class="modal-overlay" id="enrollModal" onclick="closeOut(event,'enrollModal')">
   <div class="modal-box">
@@ -1957,12 +1974,23 @@
     if (!modal) return;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (id === 'videoModal') {
+      const vid = document.getElementById('modalVideoPlayer');
+      if (vid) vid.play().catch(() => {});
+    }
   }
   function closeModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    if (id === 'videoModal') {
+      const vid = document.getElementById('modalVideoPlayer');
+      if (vid) {
+        vid.pause();
+        vid.currentTime = 0;
+      }
+    }
     const box = modal.querySelector('.modal-box');
     if (box && box._originalHTML) {
       setTimeout(() => {
